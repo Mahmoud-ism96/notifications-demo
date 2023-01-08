@@ -120,7 +120,7 @@ class EggTimerViewModel(private val app: Application) : AndroidViewModel(app) {
 
                 val notificationManager =
                     ContextCompat.getSystemService(app, NotificationManager::class.java)
-                notificationManager.sendNotification(app.getString(R.string.timer_running),app)
+                notificationManager?.sendNotification(app.getString(R.string.timer_running),app)
 
                 // TODO: Step 1.15 call cancel notification
 
