@@ -24,15 +24,12 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import com.example.android.eggtimernotifications.R
 import com.example.android.eggtimernotifications.databinding.FragmentEggTimerBinding
-import com.example.android.eggtimernotifications.util.sendNotification
-import com.google.firebase.messaging.FirebaseMessaging
 
 class EggTimerFragment : Fragment() {
 
@@ -65,6 +62,7 @@ class EggTimerFragment : Fragment() {
 
         val notificationChannel =
             NotificationChannel(channelId, channelName, NotificationManager.IMPORTANCE_HIGH)
+                .apply { setShowBadge(false) }
 
 
         notificationChannel.enableLights(true)
