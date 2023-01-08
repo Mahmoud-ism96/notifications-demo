@@ -86,7 +86,7 @@ class EggTimerFragment : Fragment() {
 
     }
 
-    public fun subscribeTopic() {
+    private fun subscribeTopic() {
         FirebaseMessaging.getInstance().subscribeToTopic(TOPIC).addOnCompleteListener { task ->
             var msg = getString(R.string.message_subscribed)
             if (!task.isSuccessful) {
