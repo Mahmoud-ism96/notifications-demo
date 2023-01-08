@@ -117,11 +117,7 @@ class EggTimerViewModel(private val app: Application) : AndroidViewModel(app) {
                     else -> timerLengthOptions[timerLengthSelection] * minute
                 }
                 val triggerTime = SystemClock.elapsedRealtime() + selectedInterval
-
-                val notificationManager =
-                    ContextCompat.getSystemService(app, NotificationManager::class.java)
-                notificationManager?.sendNotification(app.getString(R.string.timer_running),app)
-
+                
                 // TODO: Step 1.15 call cancel notification
 
                 AlarmManagerCompat.setExactAndAllowWhileIdle(
